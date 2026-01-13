@@ -8,6 +8,7 @@ import Signup from "./pages/SignUp";
 import { useContext, useEffect } from "react";
 import Data from "./context/Data";
 import Error404 from "./pages/Error404.jsx";
+import EditTask from "./pages/editTask/EditTask.jsx";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -33,6 +34,10 @@ const router = createBrowserRouter([
   {
     path: "/Signup",
     element: <Signup />,
+  },
+  {
+    path: "/edit-task",
+    element: <EditTask />,
   },
   {
     path: "*",

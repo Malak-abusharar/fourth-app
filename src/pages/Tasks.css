@@ -50,8 +50,8 @@
 }
 .task .all-task .one-task:hover{
   border:3px solid rgb(190, 176, 176);
-    border-left:6px solid rgb(190, 176, 176);
-
+  border-left:6px solid rgb(190, 176, 176);
+  cursor: pointer;
 }
 .task .all-task .one-task h2{
   font-size: 22px;
@@ -67,4 +67,23 @@
   font-size: 12px;
   text-align: right;
   margin-left: 15px;
+  margin-right: 25px;
+}
+
+/* Light Theme */
+.light .task .all-task .one-task{
+  border: 3px solid #000000;
+}
+.light .task .all-task .one-task:hover{
+  border: 3px solid rgb(190, 176, 176);
+  border-left: 6px solid rgb(190, 176, 176);
+}
+.light .task .all-task .one-task h2{
+  color: #000000;
+}
+.light .task .all-task .one-task li{
+  color: #000000;
+}
+.light .task .all-task .one-task .time{
+  color: #000000;
 }

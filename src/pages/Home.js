@@ -24,7 +24,7 @@ export default function Home() {
               <div>
               <Header />
               <main>
-            <p>Error: {error}</p>
+            <p>Error: {error.message}</p>
               </main>
               <Footer />
             </div>

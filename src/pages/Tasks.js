@@ -6,6 +6,7 @@ import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "../firebase/Config.js";
 import { useEffect } from "react";
 import "./Tasks.css";
+import { Link } from "react-router";
 export default function Tasks() {
   const [user, loading, error] = useAuthState(auth);
   let navigate = useNavigate();
@@ -61,50 +62,20 @@ export default function Tasks() {
                 <button>Newest first</button>
                 <button>Oldest fist</button>
                 <button className="mt">
-                  Add task <i className="fa-solid fa-plus"></i>
+                  Add task <i className="fas fa-plus"></i>
                 </button>
               </section>
               {/* all tasks */}
               <section className="all-task">
                 <article dir="auto" className="one-task">
+              <Link to="/edit-task">
                   <h2>New Task</h2>
                   <ul>
                     <li>Sub task 1</li>
                     <li>Sub task 2</li>
                   </ul>
                   <p className="time">a day ago</p>
-                </article>
-                  <article dir="auto" className="one-task">
-                  <h2>تاسك جديدة</h2>
-                  <ul>
-                    <li>تاسك 1</li>
-                    <li>تاسك 2</li>
-                  </ul>
-                  <p className="time">قبل يوم</p>
-                </article>
-                <article dir="auto" className="one-task">
-                  <h2>New Task</h2>
-                  <ul>
-                    <li>Sub task 1</li>
-                    <li>Sub task 2</li>
-                  </ul>
-                  <p className="time">a day ago</p>
-                </article>
-                  <article dir="auto" className="one-task">
-                  <h2>New Task</h2>
-                  <ul>
-                    <li>Sub task 1</li>
-                    <li>Sub task 2</li>
-                  </ul>
-                  <p className="time">a day ago</p>
-                </article>
-                <article dir="auto" className="one-task">
-                  <h2>New Task</h2>
-                  <ul>
-                    <li>Sub task 1</li>
-                    <li>Sub task 2</li>
-                  </ul>
-                  <p className="time">a day ago</p>
+                  </Link>
                 </article>
               </section>
             </section>
