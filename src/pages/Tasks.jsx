@@ -22,10 +22,10 @@ export default function Tasks() {
       }
     }
   });
-    const [showModel, setShowModel] = useState(false);
-    const closeModel = () => {
-    setShowModel(false)
-  }
+  const [showModel, setShowModel] = useState(false);
+  const closeModel = () => {
+    setShowModel(false);
+  };
   if (loading) {
     return (
       <div>
@@ -67,25 +67,58 @@ export default function Tasks() {
                 </select>
                 <button>Newest first</button>
                 <button>Oldest fist</button>
-                <button className="mt"
-                onClick={() => {
-                  setShowModel(true)
-                }
-                }>
+                <button
+                  className="mt"
+                  onClick={() => {
+                    setShowModel(true);
+                  }}
+                >
                   Add task <i className="fas fa-plus"></i>
                 </button>
-                {showModel && <Model closeModel={closeModel}/>}
+                {showModel && (
+                  <Model closeModel={closeModel}>
+                    <div className="task-model">
+                      <input
+                        onChange={(eo) => {}}
+                        required
+                        placeholder="task :"
+                        type="text"
+                      />
+                      <div className="sub-task">
+                        <input
+                          onChange={(eo) => {}}
+                          placeholder="sub task :"
+                          type="text"
+                        />
+                        <button
+                          onClick={(eo) => {
+                            eo.preventDefault();
+                          }}
+                        >
+                          add
+                        </button>
+                      </div>
+                      <button
+                        onClick={(eo) => {
+                          eo.preventDefault();
+                        }}
+                      >
+                        Submit
+                      </button>
+                    </div>
+                  </Model>
+                )}
               </section>
               {/* all tasks */}
               <section className="all-task">
                 <article dir="auto" className="one-task">
-              <Link to="/edit-task">
-                  <h2>New Task</h2>
-                  <ul>
-                    <li>Sub task 1</li>
-                    <li>Sub task 2</li>
-                  </ul>
-                  <p className="time">a day ago</p>
+                  <Link to="/edit-task">
+                    <h2>New Task</h2>
+                    <ul>
+                      <li>Sub task 1</li>
+                      <li>Sub task 2</li>
+                    </ul>
+                    <p className="time">a day ago</p>
                   </Link>
                 </article>
               </section>

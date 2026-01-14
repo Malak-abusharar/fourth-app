@@ -16,7 +16,7 @@ export default function SingIn() {
   const [errorr, setErrorr] = useState(false);
   const [massegeError, setMassegeError] = useState("");
   const [resetEmail, setResetEmail] = useState(false);
-  const [showModel, setShowModel] = useState(true);
+  const [showModel, setShowModel] = useState(false);
   const [resetPassword, setResetPassword] = useState("");
   const signInBTN = (eo) => {
     eo.preventDefault();
@@ -110,7 +110,28 @@ export default function SingIn() {
           </p>
         </form>
         {showModel && (
-        <Model closeModel={closeModel}/>
+        <Model closeModel={closeModel}>
+           <input
+              onChange={(eo) => {
+                setResetPassword(eo.target.value);
+              }}
+              required
+              placeholder="email:"
+              type="email"
+            />
+            <button
+              onClick={(eo) => {
+                resetPassBTN(eo);
+              }}
+            >
+              Reset password
+            </button>
+            {resetEmail && (
+              <p className="reset-email">
+                Please check your email to reset password
+              </p>
+            )} 
+          </Model>
         )}
       </main>
       <Footer />
