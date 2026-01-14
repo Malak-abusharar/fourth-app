@@ -7,6 +7,8 @@ import { auth } from "../firebase/Config.js";
 import { useEffect } from "react";
 import "./Tasks.css";
 import { Link } from "react-router";
+import Model from "shared/Model.jsx";
+import { useState } from "react";
 export default function Tasks() {
   const [user, loading, error] = useAuthState(auth);
   let navigate = useNavigate();
@@ -20,6 +22,10 @@ export default function Tasks() {
       }
     }
   });
+    const [showModel, setShowModel] = useState(false);
+    const closeModel = () => {
+    setShowModel(false)
+  }
   if (loading) {
     return (
       <div>
@@ -61,9 +67,14 @@ export default function Tasks() {
                 </select>
                 <button>Newest first</button>
                 <button>Oldest fist</button>
-                <button className="mt">
+                <button className="mt"
+                onClick={() => {
+                  setShowModel(true)
+                }
+                }>
                   Add task <i className="fas fa-plus"></i>
                 </button>
+                {showModel && <Model closeModel={closeModel}/>}
               </section>
               {/* all tasks */}
               <section className="all-task">

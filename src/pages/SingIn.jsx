@@ -8,6 +8,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import "./SignIn.css";
 import { sendPasswordResetEmail } from "firebase/auth";
+import Model from "shared/Model";
 export default function SingIn() {
   let navigate = useNavigate();
   const [email, setEmail] = useState("");
@@ -60,7 +61,10 @@ export default function SingIn() {
         console.log(errorMessage);
       });
   };
-
+  const closeModel = () => {
+    setShowModel(false)
+  }
+  
   return (
     <div>
       <Helmet>
@@ -106,38 +110,7 @@ export default function SingIn() {
           </p>
         </form>
         {showModel && (
-        <div className="parent-model">
-            <form className={`model`}>
-            <div
-              className="close"
-              onClick={() => {
-                setShowModel(false)
-              }}
-            >
-              X
-            </div>
-            <input
-              onChange={(eo) => {
-                setResetPassword(eo.target.value);
-              }}
-              required
-              placeholder="email:"
-              type="email"
-            />
-            <button
-              onClick={(eo) => {
-                resetPassBTN(eo);
-              }}
-            >
-              Reset password
-            </button>
-            {resetEmail && (
-              <p className="reset-email">
-                Please check your email to reset password
-              </p>
-            )}
-          </form>
-        </div>
+        <Model closeModel={closeModel}/>
         )}
       </main>
       <Footer />
