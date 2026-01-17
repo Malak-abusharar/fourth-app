@@ -16,10 +16,16 @@
   position: fixed;
   width: 350px;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
   /* scale: 1; */
   animation: mymove 0.5s;
   overflow-y: scroll;
+  padding-top: 40px;
+  scroll-padding-top: 40px;
+  padding-bottom: 20px;
+  box-sizing: border-box;
 }
 @keyframes mymove {
 0% { scale:0 }
