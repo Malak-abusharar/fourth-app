@@ -3,6 +3,11 @@
   flex-direction: column;
   gap:12px;
 }
+.task-model li{
+color: black;
+list-style-type: disc;
+list-style-position: inside;
+}
 .sub-task{
   display: flex;
   gap:10px;

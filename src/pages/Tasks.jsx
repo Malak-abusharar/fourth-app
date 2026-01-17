@@ -11,6 +11,14 @@ import Model from "shared/Model.jsx";
 import { useState } from "react";
 export default function Tasks() {
   const [user, loading, error] = useAuthState(auth);
+const [array, setArray] = useState([]);
+const [subTask, setSubTask] = useState("");
+const addBTN = () => {
+  array.push(subTask)
+  console.log(array)
+  setSubTask("")
+}
+
   let navigate = useNavigate();
   useEffect(() => {
     if (!user && !loading) {
@@ -86,18 +94,26 @@ export default function Tasks() {
                       />
                       <div className="sub-task">
                         <input
-                          onChange={(eo) => {}}
+                          onChange={(eo) => {
+                            setSubTask(eo.target.value)
+                          }}
                           placeholder="sub task :"
                           type="text"
+                          value={subTask}
                         />
                         <button
                           onClick={(eo) => {
                             eo.preventDefault();
+                            addBTN()
                           }}
                         >
                           add
                         </button>
                       </div>
+                      {array.map((item) => (
+                        <li key={item}>{item}</li>
+                      )
+                      )}
                       <button
                         onClick={(eo) => {
                           eo.preventDefault();

@@ -6,10 +6,8 @@ import { useNavigate } from "react-router";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "../firebase/Config.js";
 import { useEffect } from "react";
-import { useState } from "react";
 export default function Frameworks() {
   const [user, loading, error] = useAuthState(auth);
-  const [array, setArray] = useState(["html","css","js"])
   let navigate = useNavigate();  
     useEffect(() => {
       if (!user && !loading) {
@@ -51,18 +49,7 @@ export default function Frameworks() {
         <title>Frameworks Pges</title>
       </Helmet>
       <Header />
-      {/* <Content data="Framework" /> */}
-  {array.map((item) => (
-    <div  key={item}>
-       <h1>{item}</h1>
-    </div>
-  )
-  )}
-
-{/* 
-  <h1>html</h1>
-  <h1>css</h1>
-  <h1>js</h1> */}
+      <Content data="Framework" />
       <Footer />
     </div>
   );

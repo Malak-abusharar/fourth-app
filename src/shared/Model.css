@@ -19,6 +19,7 @@
   justify-content: center;
   /* scale: 1; */
   animation: mymove 0.5s;
+  overflow-y: scroll;
 }
 @keyframes mymove {
 0% { scale:0 }
