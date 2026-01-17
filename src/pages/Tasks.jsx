@@ -3,12 +3,13 @@ import Footer from "../component/Footer.js";
 import { Helmet } from "react-helmet-async";
 import { useNavigate } from "react-router";
 import { useAuthState } from "react-firebase-hooks/auth";
-import { auth } from "../firebase/Config.js";
+import { auth, db } from "../firebase/Config.js";
 import { useEffect } from "react";
 import "./Tasks.css";
 import { Link } from "react-router";
 import Model from "shared/Model.jsx";
 import { useState } from "react";
+import { doc, setDoc } from "firebase/firestore";
 export default function Tasks() {
   const [user, loading, error] = useAuthState(auth);
 const [array, setArray] = useState([]);
@@ -115,8 +116,16 @@ const addBTN = () => {
                       )
                       )}
                       <button
-                        onClick={(eo) => {
+                        onClick={ async (eo) => {
                           eo.preventDefault();
+                          console.log("waiting")
+                          await setDoc(doc(db, "Malak", "test123"), {
+              userName: "Malak",
+             age: 23,
+             married: false,
+             websites: ["react.dev", "react.com"]
+});
+console.log("done")
                         }}
                       >
                         Submit
