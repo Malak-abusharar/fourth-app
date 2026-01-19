@@ -10,11 +10,15 @@ import { Link } from "react-router";
 import Model from "shared/Model.jsx";
 import { useState } from "react";
 import { doc, setDoc } from "firebase/firestore";
+import ReactLoading from 'react-loading';
 export default function Tasks() {
   const [user, loading, error] = useAuthState(auth);
 const [array, setArray] = useState([]);
 const [subTask, setSubTask] = useState("");
 const [title, setTitle] = useState("");
+const [showLoading, setShowLoading] = useState(false);
+const [showMessage, setShowMessage] = useState(false);
+
 const addBTN = () => {
   array.push(subTask)
   console.log(array)
@@ -123,6 +127,7 @@ const addBTN = () => {
                         onClick={ async (eo) => {
                           eo.preventDefault();
                           console.log("waiting")
+                          setShowLoading(true);
                           const idTask = new Date().getTime();
                           await setDoc(doc(db, user.uid, `${idTask}`), {
             id: idTask,
@@ -132,13 +137,26 @@ const addBTN = () => {
 console.log("done")
 setArray([])
 setTitle("")
+setShowLoading(false);
+setShowModel(false);
+setShowMessage(true);
+setTimeout(() => {
+  setShowMessage(false)
+}, 5000)
+
+
                         }}
                       >
-                        Submit
+  {showLoading? <ReactLoading type={"spin"} color={"white"} height={20} width={20} />: "Submit" }
                       </button>
                     </div>
                   </Model>
                 )}
+                  <p className="success-message"
+                  style={{right: showMessage? "10vw" : "100vw"}}
+                  >Task added successfully
+                  <i className="fa-solid fa-check"></i>
+                  </p>
               </section>
               {/* all tasks */}
               <section className="all-task">
