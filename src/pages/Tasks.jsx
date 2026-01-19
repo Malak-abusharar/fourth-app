@@ -95,6 +95,7 @@ const addBTN = () => {
                         required
                         placeholder="task :"
                         type="text"
+                        value={title}
                       />
                       <div className="sub-task">
                         <input
@@ -123,12 +124,14 @@ const addBTN = () => {
                           eo.preventDefault();
                           console.log("waiting")
                           const idTask = new Date().getTime();
-                          await setDoc(doc(db, "Malak", `${idTask}`), {
+                          await setDoc(doc(db, user.uid, `${idTask}`), {
             id: idTask,
             titleTask: title,
             details: array,
 });
 console.log("done")
+setArray([])
+setTitle("")
                         }}
                       >
                         Submit
