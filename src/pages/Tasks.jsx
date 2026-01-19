@@ -14,6 +14,7 @@ export default function Tasks() {
   const [user, loading, error] = useAuthState(auth);
 const [array, setArray] = useState([]);
 const [subTask, setSubTask] = useState("");
+const [title, setTitle] = useState("");
 const addBTN = () => {
   array.push(subTask)
   console.log(array)
@@ -88,7 +89,9 @@ const addBTN = () => {
                   <Model closeModel={closeModel}>
                     <div className="task-model">
                       <input
-                        onChange={(eo) => {}}
+                        onChange={(eo) => {
+                       setTitle(eo.target.value)
+                        }}
                         required
                         placeholder="task :"
                         type="text"
@@ -119,11 +122,11 @@ const addBTN = () => {
                         onClick={ async (eo) => {
                           eo.preventDefault();
                           console.log("waiting")
-                          await setDoc(doc(db, "Malak", "test123"), {
-              userName: "Malak",
-             age: 23,
-             married: false,
-             websites: ["react.dev", "react.com"]
+                          const idTask = new Date().getTime();
+                          await setDoc(doc(db, "Malak", `${idTask}`), {
+            id: idTask,
+            titleTask: title,
+            details: array,
 });
 console.log("done")
                         }}
