@@ -19,7 +19,9 @@ export default function Tasks() {
   const [showMessage, setShowMessage] = useState(false);
   const addBTN = (eo) => {
     eo.preventDefault();
+    if (!array.includes(subTask)){
     array.push(subTask);
+    }
     console.log(array);
     setSubTask("");
   };
@@ -39,6 +41,7 @@ export default function Tasks() {
       id: idTask,
       titleTask: title,
       details: array,
+      completed: false
     });
     console.log("done");
     setArray([]);
@@ -52,6 +55,8 @@ export default function Tasks() {
   };
   const closeModel = () => {
     setShowModel(false);
+    setTitle("");
+    setArray([]);
   };
 
   let navigate = useNavigate();
