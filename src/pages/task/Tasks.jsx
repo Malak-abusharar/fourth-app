@@ -6,12 +6,12 @@ import { useAuthState } from "react-firebase-hooks/auth";
 import { auth, db } from "../../firebase/Config.js";
 import { useEffect } from "react";
 import "./Tasks.css";
-import { Link } from "react-router";
 import { useState } from "react";
 import { doc, setDoc } from "firebase/firestore";
 import TaskModel from "./TaskModel.jsx";
+import AllTaskSection from "./AllTaskSection.jsx";
 export default function Tasks() {
-  const [user, loading, error] = useAuthState(auth);
+    const [user, loading, error] = useAuthState(auth);
   const [array, setArray] = useState([]);
   const [subTask, setSubTask] = useState("");
   const [title, setTitle] = useState("");
@@ -142,18 +142,7 @@ export default function Tasks() {
                 </p>
               </section>
               {/* all tasks */}
-              <section className="all-task">
-                <article dir="auto" className="one-task">
-                  <Link to="/edit-task">
-                    <h2>New Task</h2>
-                    <ul>
-                      <li>Sub task 1</li>
-                      <li>Sub task 2</li>
-                    </ul>
-                    <p className="time">a day ago</p>
-                  </Link>
-                </article>
-              </section>
+              <AllTaskSection user={user}/>
             </section>
           </main>
           <Footer />

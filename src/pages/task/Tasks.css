@@ -68,7 +68,8 @@ list-style-position: inside;
     flex-direction: column;
     justify-content: center;
     text-align: center;
-    gap: 10px
+    gap: 10px;
+    position: relative;
 }
 .task .all-task .one-task:hover{
   border:3px solid rgb(190, 176, 176);
@@ -87,9 +88,12 @@ list-style-position: inside;
 }
 .task .all-task .one-task .time{
   font-size: 12px;
-  text-align: right;
-  margin-left: 15px;
-  margin-right: 25px;
+  /* text-align: right; */
+  /* margin-left: 15px; */
+  /* margin-right: 25px; */
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
 }
 
 /* Light Theme */

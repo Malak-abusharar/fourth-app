@@ -46,7 +46,7 @@ export default function Basics() {
         <div>
         <Header />
         <main>
-      <p>Error: {error}</p>
+      <p>Error: {error.message}</p>
         </main>
         <Footer />
       </div>
