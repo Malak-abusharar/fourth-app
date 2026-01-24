@@ -1,11 +1,14 @@
 import { useDocument } from "react-firebase-hooks/firestore";
-import { doc, updateDoc } from "firebase/firestore";
+import { arrayUnion, doc, updateDoc } from "firebase/firestore";
 import { db } from "../../firebase/Config.js";
 import Footer from "component/Footer.js";
 import Header from "component/Header.js";
 import Moment from "react-moment";
+import { useState } from "react";
 export default function SubTaskSection({ user, id, completedCheckBox, trashIcon }) {
   const [value, loading, error] = useDocument(doc(db, user.uid, id));
+  const [showAddTask, setShowAddTask] = useState(false);
+    const [subTask, setSubTask] = useState("");
   if (loading) {
     return (
       <div>
@@ -61,6 +64,44 @@ export default function SubTaskSection({ user, id, completedCheckBox, trashIcon 
             );
           })}
         </ul>
+      {showAddTask &&    <div className="add-new-task">
+          <input 
+          value={subTask}
+          onChange={(eo) => {
+            setSubTask(eo.target.value);
+          }
+          }
+            className="add-task" type="text"/>
+          <button className="add"
+          onClick={ async() => {
+            console.log("waiting add");
+            await updateDoc(doc(db, user.uid, id), {
+details: arrayUnion(subTask),
+});
+console.log("add done");
+setShowAddTask(false);
+setSubTask("");
+          }
+          }
+          >Add</button>
+          <button className="cancle"
+            onClick={() => {
+              setShowAddTask(false);
+              setSubTask("");
+            }
+            }>cancle</button>
+        </div>}
+
+      <div className="mt center">
+            <button className="add-more-btn"
+            onClick={() => {
+              setShowAddTask(true);
+            }
+            }>
+              Add more <i className="fas fa-plus"></i>
+            </button>
+      </div>
+
       </section>
     );
   }
