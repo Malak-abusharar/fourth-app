@@ -41,7 +41,7 @@ export default function AllTaskSection({user}) {
                         {item.data().details.map((item, index) => {
                             if(index <2){
                           return(
-                               <li>{item}</li>
+                               <li key={index}>{item}</li>
                           )
                           }
                         }
