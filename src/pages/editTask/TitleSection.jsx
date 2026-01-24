@@ -1,16 +1,39 @@
-import { useCollection } from "react-firebase-hooks/firestore";
-import { collection } from "firebase/firestore";
+import { useDocument } from "react-firebase-hooks/firestore";
+import {  doc } from "firebase/firestore";
 import { db } from "../../firebase/Config.js";
-import { useParams } from "react-router-dom";
+import Footer from "component/Footer.js";
+import Header from "component/Header.js";
 export default function TitleSection({user, id}) {
-    const [value, loading, error] = useCollection(collection(db, user.uid));
+    const [value, loading, error] = useDocument(doc(db, user.uid, id));
+        if (loading) {
+          return (
+            <div>
+              <Header />
+              <main>
+                <p>loading...</p>
+              </main>
+              <Footer />
+            </div>
+          );
+        }
+        if (error) {
+          return (
+              <div>
+              <Header />
+              <main>
+            <p>Error: {error.message}</p>
+              </main>
+              <Footer />
+            </div>
+          );
+        }
 
-      console.log(id);
+        if(value){
   return (
   <section className="title center">
           <h1>
             <input
-              defaultValue={"React.js"}
+              defaultValue={value.data().titleTask}
               className="title-input center"
               type="text"
             />
@@ -18,4 +41,5 @@ export default function TitleSection({user, id}) {
           </h1>
         </section>
   )
+  }
 }

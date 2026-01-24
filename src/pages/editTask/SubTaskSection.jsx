@@ -1,29 +1,56 @@
-import { useCollection } from "react-firebase-hooks/firestore";
-import { collection } from "firebase/firestore";
+import { useDocument } from "react-firebase-hooks/firestore";
+import { doc } from "firebase/firestore";
 import { db } from "../../firebase/Config.js";
-export default function SubTaskSection({user, id}) {
-    const [value, loading, error] = useCollection(collection(db, user.uid));
-  return (
- <section className="sub-task mtt">
-          <div className="parent-time">
-            <p className="time">Created: 10 days ago</p>
-            <div>
-              <input id="checkbox" type="checkbox" />
-              <label htmlFor="checkbox">Completed </label>
-            </div>
+import Footer from "component/Footer.js";
+import Header from "component/Header.js";
+import Moment from "react-moment";
+export default function SubTaskSection({ user, id }) {
+  const [value, loading, error] = useDocument(doc(db, user.uid, id));
+  if (loading) {
+    return (
+      <div>
+        <Header />
+        <main>
+          <p>loading...</p>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+  if (error) {
+    return (
+      <div>
+        <Header />
+        <main>
+          <p>Error: {error.message}</p>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+  if (value) {
+    return (
+      <section className="sub-task mtt">
+        <div className="parent-time">
+          <p className="time">Created:   <Moment fromNow date={value.data().id} /></p>
+          <div>
+            <input id="checkbox" type="checkbox" />
+            <label htmlFor="checkbox">Completed </label>
           </div>
+        </div>
 
-          <ul>
-            <li className="card-task flex">
-              <p> Sub task 1 </p>
-              <i className="fas fa-trash"></i>
-            </li>
-
-            <li className="card-task flex">
-              <p> Sub task 2 </p>
-              <i className="fas fa-trash"></i>
-            </li>
-          </ul>
-        </section>
-  )
+        <ul>
+        {value.data().details.map((item, index) => {
+          return(
+              <li key={index} className="card-task flex">
+            <p> {item} </p>
+            <i className="fas fa-trash"></i>
+          </li>
+          )
+        }
+        )}
+        </ul>
+      </section>
+    );
+  }
 }
