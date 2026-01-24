@@ -20,7 +20,21 @@ const EditTask = () => {
   };
   // SubTask Section
   const trashIcon = (eo) => {};
-  const completedCheckBox = (eo) => {};
+  const completedCheckBox = async (eo) => {
+      // console.log(eo.target);
+                // console.log(eo.target.value)
+                // console.log(eo.target.type)
+                console.log(eo.target.checked);
+                if (eo.target.checked) {
+                  await updateDoc(doc(db, user.uid, stringId), {
+                    completed: true,
+                  });
+                } else {
+                  await updateDoc(doc(db, user.uid, stringId), {
+                    completed: false,
+                  });
+                }
+  };
   // BTNS Section
   const addBTN = (ep) => {};
   const deleteBTN = (ep) => {};
@@ -58,7 +72,7 @@ const EditTask = () => {
           {/* title  */}
           <TitleSection user={user} id={stringId} titleInput={titleInput} />
           {/* sub task */}
-          <SubTaskSection user={user} id={stringId} />
+          <SubTaskSection user={user} id={stringId} completedCheckBox={completedCheckBox} />
           {/* buttons */}
           <ButtonsSection user={user} id={stringId} />
         </div>
