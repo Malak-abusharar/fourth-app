@@ -1,59 +1,71 @@
 import "./EditTask.css";
-import Header from "../../component/Header"
-import Footer from "../../component/Footer"
+import Header from "../../component/Header";
+import Footer from "../../component/Footer";
 import { Helmet } from "react-helmet-async";
-import { auth } from "../../firebase/Config.js";
+import { auth, db } from "../../firebase/Config.js";
 import { useAuthState } from "react-firebase-hooks/auth";
 import TitleSection from "./TitleSection";
 import SubTaskSection from "./SubTaskSection";
 import ButtonsSection from "./ButtonsSection";
 import { useParams } from "react-router-dom";
+import { doc, updateDoc } from "firebase/firestore";
 const EditTask = () => {
-    const [user, loading, error] = useAuthState(auth);
-            let {stringId} = useParams();
-          // console.log(typeof(stringId))
+  const [user, loading, error] = useAuthState(auth);
+  let { stringId } = useParams();
+  // Title Section
+  const titleInput = async (eo) => {
+    await updateDoc(doc(db, user.uid, stringId), {
+      titleTask: eo.target.value,
+    });
+  };
+  // SubTask Section
+  const trashIcon = (eo) => {};
+  const completedCheckBox = (eo) => {};
+  // BTNS Section
+  const addBTN = (ep) => {};
+  const deleteBTN = (ep) => {};
 
-    if (loading) {
-      return (
-        <div>
-          <Header />
-          <main>
-            <p>loading...</p>
-          </main>
-          <Footer />
-        </div>
-      );
-    }
-    if (error) {
-      return (
-          <div>
-          <Header />
-          <main>
-        <p>Error: {error.message}</p>
-          </main>
-          <Footer />
-        </div>
-      );
-    }
-if(user){
-  return (
-    <div>
-      <Helmet>
-        <title>Edit Task Pges</title>
-      </Helmet>
-      <Header />
-      <div className="edit-task">
-       {/* title  */}
-       <TitleSection user={user} id={stringId}/>
-       {/* sub task */}
-       <SubTaskSection user={user} id={stringId}/>
-       {/* buttons */}
-    <ButtonsSection user={user} id={stringId}/>
+  if (loading) {
+    return (
+      <div>
+        <Header />
+        <main>
+          <p>loading...</p>
+        </main>
+        <Footer />
       </div>
-      <Footer />
-    </div>
-  );
-}
-}
+    );
+  }
+  if (error) {
+    return (
+      <div>
+        <Header />
+        <main>
+          <p>Error: {error.message}</p>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+  if (user) {
+    return (
+      <div>
+        <Helmet>
+          <title>Edit Task Pges</title>
+        </Helmet>
+        <Header />
+        <div className="edit-task">
+          {/* title  */}
+          <TitleSection user={user} id={stringId} titleInput={titleInput} />
+          {/* sub task */}
+          <SubTaskSection user={user} id={stringId} />
+          {/* buttons */}
+          <ButtonsSection user={user} id={stringId} />
+        </div>
+        <Footer />
+      </div>
+    );
+  }
+};
 
 export default EditTask;

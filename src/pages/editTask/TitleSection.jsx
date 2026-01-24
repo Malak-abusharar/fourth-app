@@ -1,9 +1,9 @@
 import { useDocument } from "react-firebase-hooks/firestore";
-import {  doc } from "firebase/firestore";
+import {  doc, updateDoc } from "firebase/firestore";
 import { db } from "../../firebase/Config.js";
 import Footer from "component/Footer.js";
 import Header from "component/Header.js";
-export default function TitleSection({user, id}) {
+export default function TitleSection({user, id, titleInput}) {
     const [value, loading, error] = useDocument(doc(db, user.uid, id));
         if (loading) {
           return (
@@ -33,6 +33,10 @@ export default function TitleSection({user, id}) {
   <section className="title center">
           <h1>
             <input
+            onChange={ async (eo) => {
+              titleInput(eo)
+            }
+            }
               defaultValue={value.data().titleTask}
               className="title-input center"
               type="text"
