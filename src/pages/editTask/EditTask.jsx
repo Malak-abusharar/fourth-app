@@ -7,8 +7,9 @@ import { useAuthState } from "react-firebase-hooks/auth";
 import TitleSection from "./TitleSection";
 import SubTaskSection from "./SubTaskSection";
 import ButtonsSection from "./ButtonsSection";
-import { useParams } from "react-router-dom";
-import { arrayRemove, doc, updateDoc } from "firebase/firestore";
+import { useNavigate, useParams } from "react-router-dom";
+import { arrayRemove, deleteDoc, doc, updateDoc } from "firebase/firestore";
+import { useState } from "react";
 const EditTask = () => {
   const [user, loading, error] = useAuthState(auth);
   let { stringId } = useParams();
@@ -40,9 +41,14 @@ details: arrayRemove(item),
                   });
                 }
   };
+  let navigate = useNavigate();
+  const [showData, setShowData] = useState(false);
   // BTNS Section
-  const addBTN = (ep) => {};
-  const deleteBTN = (ep) => {};
+  const deleteBTN = async () => {
+            setShowData(true);
+    await deleteDoc(doc(db, user.uid, stringId ));
+            navigate("/Tasks");
+  };
 
   if (loading) {
     return (
@@ -73,14 +79,14 @@ details: arrayRemove(item),
           <title>Edit Task Pges</title>
         </Helmet>
         <Header />
-        <div className="edit-task">
+    {showData? (<main><p>loading</p></main>) : (  <div className="edit-task">
           {/* title  */}
           <TitleSection user={user} id={stringId} titleInput={titleInput} />
           {/* sub task */}
           <SubTaskSection user={user} id={stringId} completedCheckBox={completedCheckBox} trashIcon={trashIcon} />
           {/* buttons */}
-          <ButtonsSection user={user} id={stringId} />
-        </div>
+          <ButtonsSection user={user} id={stringId} deleteBTN={deleteBTN} />
+        </div>)}
         <Footer />
       </div>
     );
