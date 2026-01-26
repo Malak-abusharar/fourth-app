@@ -1,10 +1,12 @@
 import { useDocument } from "react-firebase-hooks/firestore";
-import {  deleteField, doc, updateDoc } from "firebase/firestore";
+import { doc} from "firebase/firestore";
 import { db } from "../../firebase/Config.js";
 import Footer from "component/Footer.js";
 import Header from "component/Header.js";
+import { useRef } from "react";
 export default function TitleSection({user, id, titleInput}) {
     const [value, loading, error] = useDocument(doc(db, user.uid, id));
+      const inputElement = useRef(null);
         if (loading) {
           return (
             <div>
@@ -32,7 +34,7 @@ export default function TitleSection({user, id, titleInput}) {
   return (
   <section className="title center">
           <h1>
-            <input
+            <input ref={inputElement}
             onChange={ async (eo) => {
               titleInput(eo)
             }
@@ -41,17 +43,12 @@ export default function TitleSection({user, id, titleInput}) {
               className="title-input center"
               type="text"
             />
-            <i className="fas fa-edit"></i>
+            <i onClick={() => {
+              inputElement.current.focus()
+            }
+            }
+             className="fas fa-edit"></i>
           </h1>
-          <button onClick={ async () => {
-            console.log("delete waiting");
-            await updateDoc(doc(db, user.uid, id), {
-titleTask: deleteField()
-});
-  console.log("delete done");
-          }
-          }
-           className="delete">Delete Title</button>
         </section>
   )
   }
