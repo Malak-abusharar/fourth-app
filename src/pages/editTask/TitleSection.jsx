@@ -1,5 +1,5 @@
 import { useDocument } from "react-firebase-hooks/firestore";
-import {  doc, updateDoc } from "firebase/firestore";
+import {  deleteField, doc, updateDoc } from "firebase/firestore";
 import { db } from "../../firebase/Config.js";
 import Footer from "component/Footer.js";
 import Header from "component/Header.js";
@@ -43,6 +43,15 @@ export default function TitleSection({user, id, titleInput}) {
             />
             <i className="fas fa-edit"></i>
           </h1>
+          <button onClick={ async () => {
+            console.log("delete waiting");
+            await updateDoc(doc(db, user.uid, id), {
+titleTask: deleteField()
+});
+  console.log("delete done");
+          }
+          }
+           className="delete">Delete Title</button>
         </section>
   )
   }
