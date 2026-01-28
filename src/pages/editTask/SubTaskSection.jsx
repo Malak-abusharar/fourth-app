@@ -64,7 +64,8 @@ export default function SubTaskSection({ user, id, completedCheckBox, trashIcon 
             );
           })}
         </ul>
-      {showAddTask &&    <div className="add-new-task">
+      {showAddTask &&    <form style={{flexDirection:"row"}}
+       className="add-new-task">
           <input 
           value={subTask}
           onChange={(eo) => {
@@ -73,7 +74,8 @@ export default function SubTaskSection({ user, id, completedCheckBox, trashIcon 
           }
             className="add-task" type="text"/>
           <button className="add"
-          onClick={ async() => {
+          onClick={ async(eo) => {
+            eo.preventDefault()
             console.log("waiting add");
             await updateDoc(doc(db, user.uid, id), {
 details: arrayUnion(subTask),
@@ -85,12 +87,13 @@ setSubTask("");
           }
           >Add</button>
           <button className="cancle"
-            onClick={() => {
+            onClick={(eo) => {
+                eo.preventDefault()
               setShowAddTask(false);
               setSubTask("");
             }
             }>cancle</button>
-        </div>}
+        </form>}
 
       <div className="mt center">
             <button className="add-more-btn"
