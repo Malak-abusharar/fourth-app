@@ -5,6 +5,13 @@
   width: 100%;
   padding-top: 10px;
 }
+.all-task .task-link{
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+}
 .task-model button{
   display: flex;
   justify-content: center;
