@@ -111,7 +111,7 @@ export default function Tasks() {
                   <option value="">Not Completed</option>
                 </select>
                 <button>Newest first</button>
-                <button>Oldest fist</button>
+                <button>Oldest first</button>
                 <button
                   className="mt"
                   onClick={() => {

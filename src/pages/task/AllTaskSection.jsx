@@ -1,12 +1,15 @@
 import { Link } from "react-router-dom";
 import { useCollection } from "react-firebase-hooks/firestore";
-import { collection } from "firebase/firestore";
+import { collection, limit, orderBy, query } from "firebase/firestore";
 import { db } from "../../firebase/Config.js";
 import Header from "component/Header.js";
 import Footer from "component/Footer.js";
 import Moment from "react-moment";
 export default function AllTaskSection({user}) {
-  const [value, loading, error] = useCollection(collection(db, user.uid));
+const [value, loading, error] = useCollection(collection(db, user.uid));
+  // const [value, loading, error] = useCollection(
+  // query(collection(db, user.uid),orderBy("id","desc"),limit(3))
+  // );
     if (loading) {
       return (
         <div>
