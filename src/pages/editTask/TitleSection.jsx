@@ -34,7 +34,9 @@ export default function TitleSection({user, id, titleInput}) {
   return (
   <section className="title center">
           <h1>
-            <input ref={inputElement}
+            <input 
+            style={{textDecoration:value.data().completed? "line-through red wavy" : null}}
+            ref={inputElement}
             onChange={ async (eo) => {
               titleInput(eo)
             }
