@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useCollection } from "react-firebase-hooks/firestore";
-import { collection, limit, orderBy, query } from "firebase/firestore";
+import { collection, limit, orderBy, query, where } from "firebase/firestore";
 import { db } from "../../firebase/Config.js";
 import Header from "component/Header.js";
 import Footer from "component/Footer.js";
@@ -8,9 +8,10 @@ import Moment from "react-moment";
 import { useState } from "react";
 export default function AllTaskSection({user}) {
   const [fullOpacity, setFullOpacity] = useState(false);
-// const [value, loading, error] = useCollection(collection(db, user.uid));
-const [data, setData] = useState(query(collection(db, user.uid),orderBy("id","asc")));
+const [data, setData] = useState(
+  query(collection(db, user.uid), orderBy("id")));
   const [value, loading, error] = useCollection(data);
+  const [selectValue, setSelectValue] = useState("a");
     if (loading) {
       return (
         <div>
@@ -37,10 +38,25 @@ const [data, setData] = useState(query(collection(db, user.uid),orderBy("id","as
   return (
 <div>
         <section className="btn flex">
-                  <select id="options">
-                    <option value="">All Tasks</option>
-                    <option value="">Completed</option>
-                    <option value="">Not Completed</option>
+                  <select value={selectValue}
+                   onChange={(eo) => {
+                    if (eo.target.value === "a"){
+                      setSelectValue("a")
+                     setData(query(collection(db, user.uid), orderBy("id")))
+                    } else if (eo.target.value === "b"){
+                      setSelectValue("b")
+                     setData(query(collection(db, user.uid), where("completed", "==" , true)))
+                    } else if (eo.target.value === "c"){
+                      setSelectValue("c")
+                     setData(query(collection(db, user.uid), where("completed", "==" , false)))
+                    }
+                    
+                  }
+                  }
+                  id="options">
+                    <option value="a">All Tasks</option>
+                    <option value="b">Completed</option>
+                    <option value="c">Not Completed</option>
                   </select>
                   <button style={{opacity:fullOpacity? 1 : 0.5}}
                    onClick={() => {
