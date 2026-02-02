@@ -7,6 +7,7 @@ import Footer from "component/Footer.js";
 import Moment from "react-moment";
 import { useState } from "react";
 export default function AllTaskSection({user}) {
+  const [fullOpacity, setFullOpacity] = useState(false);
 // const [value, loading, error] = useCollection(collection(db, user.uid));
 const [data, setData] = useState(query(collection(db, user.uid),orderBy("id","asc")));
   const [value, loading, error] = useCollection(data);
@@ -41,11 +42,15 @@ const [data, setData] = useState(query(collection(db, user.uid),orderBy("id","as
                     <option value="">Completed</option>
                     <option value="">Not Completed</option>
                   </select>
-                  <button onClick={() => {
+                  <button style={{opacity:fullOpacity? 1 : 0.5}}
+                   onClick={() => {
+                    setFullOpacity(true);
                     setData(query(collection(db, user.uid),orderBy("id","desc")))
                   }
                   }>Newest first</button>
-                  <button onClick={() => {
+                  <button style={{opacity:fullOpacity? 0.5 :1}}
+                  onClick={() => {
+                    setFullOpacity(false);
                     setData(query(collection(db, user.uid),orderBy("id","asc")))
                   }
                   }>Oldest fist</button>
