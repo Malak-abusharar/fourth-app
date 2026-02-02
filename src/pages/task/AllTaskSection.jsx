@@ -5,11 +5,11 @@ import { db } from "../../firebase/Config.js";
 import Header from "component/Header.js";
 import Footer from "component/Footer.js";
 import Moment from "react-moment";
+import { useState } from "react";
 export default function AllTaskSection({user}) {
 // const [value, loading, error] = useCollection(collection(db, user.uid));
-  const [value, loading, error] = useCollection(
-  query(collection(db, user.uid),orderBy("id","desc"))
-  );
+const [data, setData] = useState(query(collection(db, user.uid),orderBy("id","asc")));
+  const [value, loading, error] = useCollection(data);
     if (loading) {
       return (
         <div>
@@ -41,8 +41,14 @@ export default function AllTaskSection({user}) {
                     <option value="">Completed</option>
                     <option value="">Not Completed</option>
                   </select>
-                  <button>Newest first</button>
-                  <button>Oldest fist</button>
+                  <button onClick={() => {
+                    setData(query(collection(db, user.uid),orderBy("id","desc")))
+                  }
+                  }>Newest first</button>
+                  <button onClick={() => {
+                    setData(query(collection(db, user.uid),orderBy("id","asc")))
+                  }
+                  }>Oldest fist</button>
                   
                 </section>
     <section className="all-task">
