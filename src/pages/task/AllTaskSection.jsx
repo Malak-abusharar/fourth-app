@@ -6,98 +6,115 @@ import Header from "component/Header.js";
 import Footer from "component/Footer.js";
 import Moment from "react-moment";
 import { useState } from "react";
-export default function AllTaskSection({user}) {
+export default function AllTaskSection({ user }) {
   const [fullOpacity, setFullOpacity] = useState(false);
-const [data, setData] = useState(
-  query(collection(db, user.uid), orderBy("id")));
+  const [data, setData] = useState(
+    query(collection(db, user.uid), orderBy("id")),
+  );
   const [value, loading, error] = useCollection(data);
   const [selectValue, setSelectValue] = useState("a");
-    if (loading) {
-      return (
-        <div>
-          <Header />
-          <main>
-            <p>loading...</p>
-          </main>
-          <Footer />
-        </div>
-      );
-    }
-    if (error) {
-      return (
-          <div>
-          <Header />
-          <main>
-        <p>Error: {error.message}</p>
-          </main>
-          <Footer />
-        </div>
-      );
-    }
-  if(value){
-  return (
-<div>
+  if (loading) {
+    return (
+      <div>
+        <Header />
+        <main>
+          <p>loading...</p>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+  if (error) {
+    return (
+      <div>
+        <Header />
+        <main>
+          <p>Error: {error.message}</p>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+  if (value) {
+    return (
+      <div>
         <section className="btn flex">
-                  <select value={selectValue}
-                   onChange={(eo) => {
-                    if (eo.target.value === "a"){
-                      setSelectValue("a")
-                     setData(query(collection(db, user.uid), orderBy("id")))
-                    } else if (eo.target.value === "b"){
-                      setSelectValue("b")
-                     setData(query(collection(db, user.uid), where("completed", "==" , true)))
-                    } else if (eo.target.value === "c"){
-                      setSelectValue("c")
-                     setData(query(collection(db, user.uid), where("completed", "==" , false)))
-                    }
-                    
-                  }
-                  }
-                  id="options">
-                    <option value="a">All Tasks</option>
-                    <option value="b">Completed</option>
-                    <option value="c">Not Completed</option>
-                  </select>
-                  <button style={{opacity:fullOpacity? 1 : 0.5}}
-                   onClick={() => {
-                    setFullOpacity(true);
-                    setData(query(collection(db, user.uid),orderBy("id","desc")))
-                  }
-                  }>Newest first</button>
-                  <button style={{opacity:fullOpacity? 0.5 :1}}
-                  onClick={() => {
-                    setFullOpacity(false);
-                    setData(query(collection(db, user.uid),orderBy("id","asc")))
-                  }
-                  }>Oldest fist</button>
-                  
-                </section>
-    <section className="all-task">
-      {value.docs.length === 0 && 
-      <h1>Congratuations! You have completed your task</h1>}
-      {value.docs.map((item) => {
-        return(
-  <article key={item.id} dir="auto" className="one-task">
-                      <Link className="task-link" to={`/edit-task/${item.data().id}`}>
-                        <h2>{item.data().titleTask}</h2>
-                        <ul>
-                          {item.data().details.map((item, index) => {
-                              if(index <2){
-                            return(
-                                 <li key={index}>{item}</li>
-                            )
-                            }
-                          }
-                          )}
-                        </ul>
-                        <p className="time"><Moment fromNow date={item.data().id} /></p>
-                      </Link>
-                    </article>
-        )
-      }
-      )}
-                  </section>
-</div>
-  )
-}
+          <select
+            value={selectValue}
+            onChange={(eo) => {
+              if (eo.target.value === "a") {
+                setSelectValue("a");
+                setData(query(collection(db, user.uid), orderBy("id")));
+              } else if (eo.target.value === "b") {
+                setSelectValue("b");
+                setData(
+                  query(
+                    collection(db, user.uid),
+                    where("completed", "==", true),
+                  ),
+                );
+              } else if (eo.target.value === "c") {
+                setSelectValue("c");
+                setData(
+                  query(
+                    collection(db, user.uid),
+                    where("completed", "==", false),
+                  ),
+                );
+              }
+            }}
+            id="options"
+          >
+            <option value="a">All Tasks</option>
+            <option value="b">Completed</option>
+            <option value="c">Not Completed</option>
+          </select>
+        { selectValue === "a"  && <div>
+            <button
+              style={{ opacity: fullOpacity ? 1 : 0.5 }}
+              onClick={() => {
+                setFullOpacity(true);
+                setData(query(collection(db, user.uid), orderBy("id", "desc")));
+              }}
+            >
+              Newest first
+            </button>
+            <button
+              style={{ opacity: fullOpacity ? 0.5 : 1 }}
+              onClick={() => {
+                setFullOpacity(false);
+                setData(query(collection(db, user.uid), orderBy("id", "asc")));
+              }}
+            >
+              Oldest fist
+            </button>
+        </div>}
+        </section>
+        <section className="all-task">
+          {value.docs.length === 0 && (
+            <h1>Congratuations! You have completed your task</h1>
+          )}
+          {value.docs.map((item) => {
+            return (
+              <article key={item.id} dir="auto" className="one-task">
+                <Link className="task-link" to={`/edit-task/${item.data().id}`}>
+                  <h2>{item.data().titleTask}</h2>
+                  <ul>
+                    {item.data().details.map((item, index) => {
+                      if (index < 2) {
+                        return <li key={index}>{item}</li>;
+                      }
+                    })}
+                  </ul>
+                  <p className="time">
+                    <Moment fromNow date={item.data().id} />
+                  </p>
+                </Link>
+              </article>
+            );
+          })}
+        </section>
+      </div>
+    );
+  }
 }
