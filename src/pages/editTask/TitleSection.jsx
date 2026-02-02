@@ -10,22 +10,18 @@ export default function TitleSection({user, id, titleInput}) {
         if (loading) {
           return (
             <div>
-              <Header />
               <main>
                 <p>loading...</p>
               </main>
-              <Footer />
             </div>
           );
         }
         if (error) {
           return (
               <div>
-              <Header />
               <main>
             <p>Error: {error.message}</p>
               </main>
-              <Footer />
             </div>
           );
         }

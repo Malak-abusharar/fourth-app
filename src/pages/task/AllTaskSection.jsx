@@ -1,37 +1,32 @@
 import { Link } from "react-router-dom";
 import { useCollection } from "react-firebase-hooks/firestore";
-import { collection, limit, orderBy, query, where } from "firebase/firestore";
+import { collection, orderBy, query, where } from "firebase/firestore";
 import { db } from "../../firebase/Config.js";
-import Header from "component/Header.js";
-import Footer from "component/Footer.js";
 import Moment from "react-moment";
 import { useState } from "react";
 export default function AllTaskSection({ user }) {
   const [fullOpacity, setFullOpacity] = useState(false);
-  const [data, setData] = useState(
-    query(collection(db, user.uid), orderBy("id")),
-  );
+  const allTask = query(collection(db, user.uid), orderBy("id"));
+  const completedTask = query(collection(db, user.uid), where("completed", "==", true));
+  const notCompletedTask = query(collection(db, user.uid), where("completed", "==", false));
+  const [data, setData] = useState(allTask);
   const [value, loading, error] = useCollection(data);
   const [selectValue, setSelectValue] = useState("a");
   if (loading) {
     return (
       <div>
-        <Header />
         <main>
           <p>loading...</p>
         </main>
-        <Footer />
       </div>
     );
   }
   if (error) {
     return (
       <div>
-        <Header />
         <main>
           <p>Error: {error.message}</p>
         </main>
-        <Footer />
       </div>
     );
   }
@@ -43,23 +38,16 @@ export default function AllTaskSection({ user }) {
             value={selectValue}
             onChange={(eo) => {
               if (eo.target.value === "a") {
+                setFullOpacity(false);
                 setSelectValue("a");
-                setData(query(collection(db, user.uid), orderBy("id")));
+                setData(allTask);
               } else if (eo.target.value === "b") {
                 setSelectValue("b");
-                setData(
-                  query(
-                    collection(db, user.uid),
-                    where("completed", "==", true),
-                  ),
-                );
+                setData(completedTask);
               } else if (eo.target.value === "c") {
                 setSelectValue("c");
                 setData(
-                  query(
-                    collection(db, user.uid),
-                    where("completed", "==", false),
-                  ),
+                  query(notCompletedTask)
                 );
               }
             }}
@@ -86,7 +74,7 @@ export default function AllTaskSection({ user }) {
                 setData(query(collection(db, user.uid), orderBy("id", "asc")));
               }}
             >
-              Oldest fist
+              Oldest first
             </button>
         </div>}
         </section>
