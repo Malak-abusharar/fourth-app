@@ -7,7 +7,9 @@ import Data from "../context/Data.jsx";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "../firebase/Config.js";
 import { signOut } from "firebase/auth";
+import { useTranslation } from 'react-i18next';
 export default function Header() {
+   const { t, i18n } = useTranslation();
   const [user, loading, error] = useAuthState(auth);
   const { theme, changeTheme } = useContext(Data);
   return (
@@ -28,52 +30,62 @@ export default function Header() {
           {user && (
             <li className="main-list">
               <NavLink className="main-link" to="/Basics">
-                Basics
+                {t("profile")}
               </NavLink>
             </li>
           )}
           {user && (
             <li className="main-list">
               <NavLink className="main-link" to="/Frameworks">
-                Frameworks
+                {t("framework")}
               </NavLink>
             </li>
           )}
           {user && (
             <li className="main-list">
               <NavLink className="main-link" to="/Tasks">
-                Tasks
+                {t("task")}
               </NavLink>
             </li>
           )}
           {!user && (
             <li className="main-list">
               <NavLink className="main-link" to="/Signin">
-                Sign in
+                {t("signin")}
               </NavLink>
             </li>
           )}
           {!user && (
             <li className="main-list">
               <NavLink className="main-link" to="/Signup">
-                Sign up
+                {t("signup")}
               </NavLink>
             </li>
           )}
           <li className="main-list lang">
-            <p>Language</p>
+            <p>{t("lang")}</p>
             <ul className="drop-menu">
-              <li>
+              <li onClick={() => {
+                i18n.changeLanguage("en")
+              }
+              }>
                 <p>English</p>
-                {true && <i className="fa-solid fa-check"></i>}
+                {i18n.language === "en" && <i className="fa-solid fa-check"></i>}
               </li>
-              <li dir="rtl">
+              <li onClick={() => {
+                i18n.changeLanguage("ar")
+              }
+              }
+              dir="rtl">
                 <p>العربية</p>
-                {false && <i className="fa-solid fa-check"></i>}
+                {i18n.language === "ar" && <i className="fa-solid fa-check"></i>}
               </li>
-              <li>
+              <li onClick={() => {
+                i18n.changeLanguage("fr")
+              }
+              }>
                 <p>Frech</p>
-                {false && <i className="fa-solid fa-check"></i>}
+                {i18n.language === "fr" && <i className="fa-solid fa-check"></i>}
               </li>
             </ul>
           </li>
@@ -90,7 +102,7 @@ export default function Header() {
               }}
               className="main-list"
             >
-              <button className="main-link signout">Sign out</button>
+              <button className="main-link signout">{t("signout")}</button>
             </li>
           )}
         </ul>
